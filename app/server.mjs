@@ -3,7 +3,7 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync,renameSync,existsSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,sep} from 'node:path';
-import {studioPanel,schema,parts,validate,version} from './assets.mjs';
+import {studioPanel,schema,parts,validate,version,iconLinks} from './assets.mjs';
 import {Studio} from './state.mjs';
 import {VmixBridge} from './vmix.mjs';
 import {Preparation} from './preparation.mjs';
@@ -31,10 +31,14 @@ export function createStudioServer({dataDir=process.env.SOUZ_DATA_DIR?pathToFile
   if(![host,`localhost:${address.port}`].includes(req.headers.host))return json(res,{error:'Invalid host'},403);
   const origin=`http://${req.headers.host}`;if(req.headers.origin&&req.headers.origin!==origin)return json(res,{error:'Invalid origin'},403);
   const u=new URL(req.url,origin),path=u.pathname;
+  const iconFiles={'/favicon.ico':['bg-studio.ico','image/vnd.microsoft.icon'],'/icons/bg-studio.png':['bg-studio.png','image/png']};
+  if(req.method==='GET'&&Object.hasOwn(iconFiles,path)){
+   const [file,type]=iconFiles[path];return text(res,readFileSync(new URL('web/icons/'+file,import.meta.url)),type);
+  }
   if(req.method==='GET'&&path==='/health')return json(res,{application:'souz-bg-studio-vmix',version,instanceId});
-  if(req.method==='GET'&&path==='/')return text(res,readFileSync(new URL('web/home.html',import.meta.url),'utf8').replaceAll('{{TOKEN}}',token).replace(/versão \d+\.\d+\.\d+/,`versão ${version}`)+'<script type="module" src="/ndi-ui.mjs"></script>');
+  if(req.method==='GET'&&path==='/')return text(res,readFileSync(new URL('web/home.html',import.meta.url),'utf8').replace('<title>',iconLinks+'<title>').replaceAll('{{TOKEN}}',token).replace(/versão \d+\.\d+\.\d+/,`versão ${version}`)+'<script type="module" src="/ndi-ui.mjs"></script>');
   if(req.method==='GET'&&path==='/studio')return text(res,studioPanel);
-  if(req.method==='GET'&&path==='/output')return text(res,readFileSync(new URL('web/output.html',import.meta.url),'utf8'));
+  if(req.method==='GET'&&path==='/output')return text(res,readFileSync(new URL('web/output.html',import.meta.url),'utf8').replace('<title>',iconLinks+'<title>'));
   if(req.method==='GET'&&path==='/output.mjs')return text(res,readFileSync(new URL('web/output.mjs',import.meta.url),'utf8'),'text/javascript');
   if(req.method==='GET'&&path==='/ndi-ui.mjs')return text(res,readFileSync(new URL('web/ndi-ui.mjs',import.meta.url),'utf8'),'text/javascript');
   if(req.method==='GET'&&path==='/home.mjs')return text(res,readFileSync(new URL('web/home.mjs',import.meta.url),'utf8'),'text/javascript');

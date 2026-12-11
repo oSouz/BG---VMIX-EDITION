@@ -24,6 +24,8 @@ OutputBaseFilename=Souz-BG-Studio-vMix-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile={#StageDir}\app\web\icons\bg-studio.ico
+UninstallDisplayIcon={app}\app\web\icons\bg-studio.ico
 CloseApplications=no
 UninstallDisplayName=Souz BG Studio vMix
 DisableProgramGroupPage=yes
@@ -36,10 +38,10 @@ Name: desktopicon; Description: Criar atalho na área de trabalho; Flags: unchec
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "installer-session.ps1"; Flags: dontcopy
 [Icons]
-Name: "{group}\Souz BG Studio vMix"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\ABRIR-STUDIO.vbs"""; WorkingDir: "{app}"
+Name: "{group}\Souz BG Studio vMix"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\ABRIR-STUDIO.vbs"""; WorkingDir: "{app}"; IconFilename: "{app}\app\web\icons\bg-studio.ico"
 Name: "{group}\Encerrar Souz BG Studio"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\ENCERRAR-STUDIO.vbs"""; WorkingDir: "{app}"
 Name: "{group}\Desinstalar Souz BG Studio"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Souz BG Studio vMix"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\ABRIR-STUDIO.vbs"""; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autodesktop}\Souz BG Studio vMix"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\ABRIR-STUDIO.vbs"""; WorkingDir: "{app}"; Tasks: desktopicon; IconFilename: "{app}\app\web\icons\bg-studio.ico"
 [Run]
 Filename: "{app}\redist\NDI-Runtime.exe"; Description: "Instalar o runtime oficial NDI (se necessário)"; Flags: postinstall skipifsilent; Check: NeedsNdiRuntime
 Filename: "{sys}\wscript.exe"; Parameters: """{app}\ABRIR-STUDIO.vbs"""; Description: "Abrir Souz BG Studio"; Flags: postinstall nowait skipifsilent

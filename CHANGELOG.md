@@ -1,3 +1,8 @@
+# 0.6.1
+
+- Applied the official orange BG Studio icon to the home page, Studio toolbar, browser tabs, Windows shortcuts, installer and uninstall entry.
+- Bundled transparent PNG and multi-resolution Windows ICO assets.
+
 # 0.6.0
 
 - Windows x64 installer and portable application include Node.js 22.23.5, Python 3.12.10 and pinned native rendering libraries.
